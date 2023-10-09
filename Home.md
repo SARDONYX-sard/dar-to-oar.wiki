@@ -26,68 +26,72 @@ Example
 - options help
 
 ```shell
-Usage: dar2oar.exe [COMMAND]
-
-Commands:
-  cli   run with cli mode
-  help  Print this message or the help of the given subcommand(s)
+DAR to OAR Converter CLI
+Usage: dar2oar.exe [OPTIONS] --src <SRC>
 
 Options:
-  -h, --help     Print help
-  -V, --version  Print version
 
-run with cli mode
-
-Usage: dar2oar.exe cli [OPTIONS] --src <SRC>
-
-Required:
-      --src <SRC>                    DAR source dir path
-
-Options:
-      --dist <DIST>                  OAR destination dir path
-      --name <NAME>                  mod name in config.json & folder name - If not, it is extracted from the mod name in src
-      --author <AUTHOR>              mod author in config.json
-      --mapping-file <MAPPING_FILE>  path to section name table
-  -h, --help                         Print help
+      --src <SRC>
+          DAR source dir path
+      --dist <DIST>
+          OAR destination dir path(If not, it is inferred from src)
+      --name <NAME>
+          mod name in config.json & folder name(If not, it is inferred from src)
+      --author <AUTHOR>
+          mod author in config.json
+      --mapping-file <MAPPING_FILE>
+          path to section name table
+      --mapping-1person-file <MAPPING_1PERSON_FILE>
+          path to section name table(For _1st_person)
+      --log-level <LOG_LEVEL>
+          log_level trace | debug | info | warn | error [default: error]
+      --log-path <LOG_PATH>
+          [default: ./convert.log]
+  -h, --help
+          Print help
+  -V, --version
+          Print version﻿
 ```
 
 ## What is the mapping file?
 
-You can rename the DAR priority folder name to a specific name corresponding to
-the priority, instead of using the section name, by passing the path in the
-correspondence table as shown below.
+DAR priority folder name -> A specific name
 
-### If a mapping file is passed
+### It is interpreted as follows
+(As you can see, if there is no corresponding priority folder name, a sequential number will be added at the end.)
 
 Sample
 
 - mapping_table.txt
 
 ```txt
-8000000  Combat
+﻿8000000  Combat
 8000001
 8000002
+// This is a line comment. It is ignored until a line break comes, so you can freely write notes.
 8000005
 8000005  Female
 8001000
 8001000  Unarmed
 8001010
 8001010  Sword
+// More to follow below...
 ```
 
 parse to(As you can see, if there is no corresponding priority folder name, a
 sequential number will be added at the end.)
 
 ```txt
-8000000  Combat
+﻿8000000  Combat
 8000001  Combat_1
 8000002  Combat_2
 8000005  Female
 8001000  Unarmed
 8001010  Sword
+// More to follow below...
 ```
 
-result
+### Convert Result(Mapping table specified)
 
 ```txt
 Smooth Moveset
@@ -159,11 +163,7 @@ Smooth Moveset
     └─Unarmed_2
 ```
 
-### If no correspondence table is passed to --mapping_file
-
-The name of the priority folder is used.
-
-- Sample result
+### Convert Result(Mapping table isn't specified) => The name of the priority folder is used.
 
 ```txt
 └─Smooth Moveset
@@ -190,18 +190,25 @@ The name of the priority folder is used.
 
 ## For Developer
 
+Requirements
+- Rust: ^1.60
+[tauri prerequisites](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
+- Node.js: ^18
+
+### Build commands
+
 - GUI
 
 ```bash
-npm run dev # dev
-npm run build # release
+﻿npm run dev              # Development mode
+npm run build            # Release (See target directory)
 ```
 
 - CLI
 
 ```bash
-cargo run # dev
-cargo build # release
+cargo run                   # Development mode
+cargo build --release # Release (See target directory)
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the
