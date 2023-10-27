@@ -11,8 +11,8 @@ Click this.
 
 Click g_dar2oar.exe
 
-![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/bb50a3d3-c4fa-4aa8-9e9f-b82dd642b20c)
-![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/a5715ab9-fce9-489b-8cf1-dc533e24b609)
+![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/db67903b-a71e-450c-948d-b422b961df95)
+![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/3aa72784-5980-4e26-87fc-a480e18ea103)
 
 ### CLI
 
@@ -22,14 +22,14 @@ Example
 ./dar2oar cli --src "./data/Smooth Moveset" --mapping-file "./settings/mapping_table.txt"
 ```
 
-- options help
+- Options help
 
 ```shell
 DAR to OAR Converter CLI
+
 Usage: dar2oar.exe [OPTIONS] --src <SRC>
 
 Options:
-
       --src <SRC>
           DAR source dir path
       --dist <DIST>
@@ -45,11 +45,13 @@ Options:
       --log-level <LOG_LEVEL>
           log_level trace | debug | info | warn | error [default: error]
       --log-path <LOG_PATH>
-          [default: ./convert.log]
+          Output path of log file [default: ./convert.log]
+      --run-parallel
+          use multi thread(Probably effective for those with long DAR syntax. Basically single-threaded is faster.)
   -h, --help
           Print help
   -V, --version
-          Print version﻿
+          Print version
 ```
 
 ## What is the mapping file?
@@ -63,7 +65,7 @@ Sample
 
 - mapping_table.txt
 
-```txt
+```c
 ﻿8000000  Combat
 8000001
 8000002
@@ -80,7 +82,7 @@ Sample
 parse to(As you can see, if there is no corresponding priority folder name, a
 sequential number will be added at the end.)
 
-```txt
+```c
 ﻿8000000  Combat
 8000001  Combat_1
 8000002  Combat_2
@@ -191,7 +193,7 @@ Smooth Moveset
 
 Requirements
 - Rust: ^1.60
-[tauri prerequisites](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
+- [tauri prerequisites](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
 - Node.js: ^18
 
 ### Build commands
@@ -209,6 +211,3 @@ npm run build            # Release (See target directory)
 cargo run                   # Development mode
 cargo build --release # Release (See target directory)
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the
-result.
