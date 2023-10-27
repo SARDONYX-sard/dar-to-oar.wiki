@@ -211,3 +211,12 @@ npm run build            # Release (See target directory)
 cargo run                   # Development mode
 cargo build --release # Release (See target directory)
 ```
+
+## ﻿Acknowledgements & Credits
+
+I could not have made this Rust converter without the source of the C# application and the bug report from POST.
+
+Thank you.
+
+- MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX [License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
+- Original Application: MIT License Copyright (c) 2023 Allison Payne [MIT License](https://github.com/allison-payne/dar-to-oar/blob/master/LICENSE)
