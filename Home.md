@@ -11,8 +11,8 @@ Click this.
 
 Click g_dar2oar.exe
 
-![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/db67903b-a71e-450c-948d-b422b961df95)
 ![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/3aa72784-5980-4e26-87fc-a480e18ea103)
+![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/db67903b-a71e-450c-948d-b422b961df95)
 
 ### CLI
 
