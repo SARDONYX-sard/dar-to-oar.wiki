@@ -11,8 +11,8 @@ Click this.
 
 Click g_dar2oar.exe
 
-![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/3aa72784-5980-4e26-87fc-a480e18ea103)
-![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/db67903b-a71e-450c-948d-b422b961df95)
+![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/336cef29-9810-4bbb-b893-0086ff113b75)
+![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/6dd655d7-db34-471b-8df9-defa5fca3445)
 
 ### CLI
 
@@ -58,8 +58,7 @@ Options:
 
 DAR priority folder name -> A specific name
 
-### It is interpreted as follows
-(As you can see, if there is no corresponding priority folder name, a sequential number will be added at the end.)
+### 1 It is interpreted as follows
 
 Sample
 
@@ -79,8 +78,9 @@ Sample
 // More to follow below...
 ```
 
-parse to(As you can see, if there is no corresponding priority folder name, a
-sequential number will be added at the end.)
+2 Parse to...
+
+(As you can see, if there is no corresponding priority folder name, a sequential number will be added at the end.)
 
 ```c
 ﻿8000000  Combat
@@ -92,7 +92,7 @@ sequential number will be added at the end.)
 // More to follow below...
 ```
 
-### Convert Result(Mapping table specified)
+### 3.1. Convert Result(Mapping table specified)
 
 ```txt
 Smooth Moveset
@@ -164,7 +164,7 @@ Smooth Moveset
     └─Unarmed_2
 ```
 
-### Convert Result(Mapping table isn't specified) => The name of the priority folder is used.
+### 3.2 Convert Result(Mapping table isn't specified) => The name of the priority folder is used.
 
 ```txt
 └─Smooth Moveset
