@@ -69,16 +69,13 @@ Sample
 8000001
 8000002
 // This is a line comment. It is ignored until a line break comes, so you can freely write notes.
-8000005
 8000005  Female
-8001000
 8001000  Unarmed
-8001010
 8001010  Sword
 // More to follow below...
 ```
 
-2 Parse to...
+### 2 Parse to...
 
 (As you can see, if there is no corresponding priority folder name, a sequential number will be added at the end.)
 
