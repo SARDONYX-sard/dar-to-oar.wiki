@@ -10,9 +10,6 @@
 
 ## Getting Started for User
 
-- Download latest version.
-  [dar2oar release](https://github.com/SARDONYX-sard/dar-to-oar/releases)
-
 ### Hints
 
 - For Windows, select `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64_en-US.msi`
