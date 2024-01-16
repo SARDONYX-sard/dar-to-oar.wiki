@@ -22,20 +22,22 @@ It is a compressed file that contains the GUI and CLI, it is not an installer, s
 
 ### GUI
 
-Click g_dar2oar.exe
+1. Download the latest binary from [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/101822?tab=files)﻿  or  [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)﻿﻿
+
+2. Click g_dar2oar.exe
 
 ![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/b0074c27-d26b-4ce9-b093-3e8ed20205e4)
-![settings-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/d00ab41b-4fd6-4189-bef6-612fdefae384)
 
-#### How do I customize my translation?
-
-You can customize it by writing JavaScript as follows.
+- How do I customize my translation? -> You can customize it by writing JavaScript as follows.
 
 See [custom_translation sample](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/test/sample_scripts/custom_translation.js)
 
 Set a key named 'custom-translation-dict' in the localStorage, and enter [en-US.json](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/locales/en-US.json) format Json is embedded in it.
 
-### CLI
+### CLI (For example, if you want to list multiple mods using PowerShell commands and convert them automatically in the CLI)
+
+1. Download the latest binary from [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)
+2. Use Command
 
 #### Example
 
