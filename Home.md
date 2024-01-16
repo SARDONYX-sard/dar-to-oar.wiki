@@ -13,6 +13,13 @@
 - Download latest version.
   [dar2oar release](https://github.com/SARDONYX-sard/dar-to-oar/releases)
 
+### Hints
+
+- For Windows, select `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64_en-US.msi`
+
+- What is the one marked `DAR_to_OAR_Converter-Windows-Portable.zip`?
+It is a compressed file that contains the GUI and CLI, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
+
 ### GUI
 
 Click g_dar2oar.exe
@@ -330,6 +337,12 @@ npm run build            # Release (See target directory)
 cargo run                   # Development mode
 cargo build --release # Release (See target directory)
 ```
+
+### Static link as library
+
+If you can use Rust, you can easily incorporate my code into your software as a library.
+
+See [dar2oar_core readme](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/dar2oar_core)
 
 ## ﻿Acknowledgements & Credits
 
