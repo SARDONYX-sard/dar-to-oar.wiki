@@ -54,6 +54,9 @@ D:/Programming/rust/dar-to-oar
   │           ├─── Modern Female Sitting Animations Overhaul
   │           └─── UNDERDOG Animations
   └─── logs
+
+D:/Programming/rust/dar-to-oar/target/release
+  └─── dar2oar.exe
 #>
 
 $base_dir = "D:/Programming/rust/dar-to-oar" # Convert target base directory
