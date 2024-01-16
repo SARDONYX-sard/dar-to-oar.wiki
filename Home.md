@@ -187,6 +187,8 @@ OPTIONS:
 
 DAR priority folder name -> A specific name
 
+Sample is [here](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/test/mapping_tables)
+
 ### 1 It is interpreted as follows
 
 Sample
