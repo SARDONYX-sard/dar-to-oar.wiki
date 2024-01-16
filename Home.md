@@ -25,7 +25,7 @@ It is a compressed file that contains the GUI and CLI, it is not an installer, s
 
 ![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/b0074c27-d26b-4ce9-b093-3e8ed20205e4)
 
-- How do I customize my translation? -> You can customize it by writing JavaScript as follows.
+#### How do I customize my translation? -> You can customize it by writing JavaScript as follows.
 
 See [custom_translation sample](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/test/sample_scripts/custom_translation.js)
 
@@ -36,7 +36,7 @@ Set a key named 'custom-translation-dict' in the localStorage, and enter [en-US.
 1. Download the latest binary from [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)
 2. Use Command
 
-#### Example
+#### Examples
 
 - Simple
 
