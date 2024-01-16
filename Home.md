@@ -317,6 +317,8 @@ Smooth Moveset
 
 ## For Developer
 
+If it is too much trouble to set up an environment, you can also fork the system and build it with github CI by typing `git tag -s "100.0.0"`.
+
 Requirements
 - Rust: ^1.60
 - [tauri prerequisites](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
