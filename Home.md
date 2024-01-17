@@ -12,7 +12,7 @@
 
 ### Hints
 
-- For Windows, select `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64_en-US.msi`
+- For Windows, select `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64-setup.exe`
 
 - What is the one marked `DAR_to_OAR_Converter-Windows-Portable.zip`?
 It is a compressed file that contains the GUI and CLI, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
