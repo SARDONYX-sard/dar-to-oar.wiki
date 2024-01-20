@@ -173,7 +173,7 @@ OPTIONS:
         --author <AUTHOR>
             Mod author in config.json
 
-        --dist <DIST>
+        --destination <DESTINATION>
             OAR destination dir path(If not, it is inferred from DAR path)
 
     -h, --help
