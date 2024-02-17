@@ -432,20 +432,22 @@ Smooth Moveset
 
 1. Requirements
 
-- Rust: ^1.60
-- [Prerequisites(Tauri v1)](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
-- Node.js: ^18
+- [Rust](https://www.rust-lang.org/tools/install): ^1.60
+- [Tauri Prerequisites(GUI only)](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
+- [Node.js(GUI only)](https://nodejs.org/en/download): ^18
 
 Development: Binary generation is fast, but not very optimized
 
 Release: Binary generation is slow, but execution is fast and binary size is small.
 
-#### GUI: build commands
+2. Execute build commands
+
+GUI
 
 - Development mode
 
-  SSR rendered and can be built by reloading with reloading.  
-  Note that this is not a single application, as it depends on an external directory called out directory in this state.
+SSR rendered and can be built by reloading with reloading.  
+Note that this is not a single application, as it depends on an external directory called out directory in this state.
 
 ```bash
 ﻿npm run dev
@@ -457,7 +459,7 @@ Release: Binary generation is slow, but execution is fast and binary size is sma
 npm run build
 ```
 
-#### CLI: build commands
+CLI
 
 - Development mode and show help
 
