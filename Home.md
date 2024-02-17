@@ -501,6 +501,13 @@ and config.json
 With the name filled in in the config.json name we can finally see the name in
 the OAR GUI in the game in a way that is easy to understand.
 
+## Source code for the mapping table parser
+
+At the end of the journey, I'll put a link to the actual Rust code at the end.
+If I am wrong, the machine is not wrong. As long as this code passes the test, its behavior is true. It is most effective to check the facts.
+
+[mapping_table.rs](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/dar2oar_core/src/fs/mapping_table.rs)
+
 ## For Developer
 
 ### If you fork and use GitHub CI
