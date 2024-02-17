@@ -1,8 +1,10 @@
 # DAR to OAR Converter(GUI & CLI) v0.6.0
 
-- What is DAR?: [Dynamic Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/33746)
+- What is DAR?:
+  [Dynamic Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/33746)
 
-- What is OAR?: [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109)
+- What is OAR?:
+  [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109)
 
 ## Features
 
@@ -16,21 +18,27 @@
 
 ### Explanation of the type of distribution
 
-- Windows: `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64-setup.exe`
-- IntelMacOS: `g_dar2oar_{VERSION}_x64.dmg` (Arm version requires manual build)
+- Windows: `g_dar2oar_{VERSON}_x64_en-US.msi` or
+  `g_dar2oar_{VERSON}_x64-setup.exe`
+- Intel macOS: `g_dar2oar_{VERSION}_x64.dmg` (Arm version requires manual build)
 - LInux: `g-dar2oar_{VERSION}_amd64.AppImage` or `g-dar2oar_{VERSION}_amd64.deb`
 
 - What is the one marked `DAR_to_OAR_Converter-{OS_NAME}-Portable.zip`?
 
-  It is a compressed file that **contains the GUI and CLI**, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
+  It is a compressed file that **contains the GUI and CLI**, it is not an
+  installer, so it does not automatically install the dependent libraries needed
+  to start the GUI.
 
 ### GUI
 
-#### Getting started
+#### Installation & Run
 
-1. Download the latest binary from [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/101822?tab=files)﻿  or  [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)﻿﻿
+1.Download the latest place binary from either.
 
-2. Click g_dar2oar.exe(on Windows)
+- [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/101822?tab=files)
+- [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)
+
+2.Click g_dar2oar.exe(on Windows)
 
 ![convert-page-with-javascript](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/7c793b67-b59e-4083-8e62-db029bdbc266)
 
@@ -38,18 +46,26 @@
 
 There are 2 methods.
 
-1. Write and import Json(See the following sample.)
+1.Write and import Json(See the following sample.)
+
 - [en-US.json](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/locales/en-US.json)
 
-2. Write and execute JavaScript within the editor.(See the following sample.)
+2.Write and execute JavaScript within the editor.(See the following sample.)
+
 - [custom_translation.js](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/test/sample_scripts/custom_translation.js)
 
 ### CLI
 
-It is suitable for those who automate by executing commands without using the mouse and do not want to create extra configuration files.
+It is suitable for those who automate by executing commands without using the
+mouse and do not want to create extra configuration files.
 
-1. Download the latest binary from [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)
-2. Use Command
+#### Installation & Run
+
+1.Download the latest binary.
+
+- [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)
+
+2.Use Command. (A sample command is immediately below)
 
 #### Conversion sample of one mod
 
@@ -74,7 +90,7 @@ D:/Programming/rust/dar-to-oar/target/release
 
 $base_dir = "D:/Programming/rust/dar-to-oar" # Convert target base directory
 $bin_dir = "D:/Programming/rust/dar-to-oar/target/release" # Directory with dar2oar.exe
-$mod_directory = "base_dir/test/data/" # Root mod directory. 
+$mod_directory = "base_dir/test/data/" # Root mod directory.
 
 if (!$(Get-Command dar2oar -ErrorAction SilentlyContinue)) {
   # Temporarily pass through to access without specifying an absolute path.
@@ -112,7 +128,7 @@ function Show-Dar($base, $mods_dir, $log_level) {
     dar2oar unhide-dar $_.FullName `
       --stdout `
       --log-level $log_level `
-      --log-path "$base_dir/logs/convert-$($_.Name).log"
+      --log-path "$base_dir/logs/show-dar-$($_.Name).log"
     Write-Host ""
   }
 }
@@ -123,7 +139,7 @@ function Remove-Oar($base, $mods_dir, $log_level) {
     dar2oar remove-oar $_.FullName `
       --stdout `
       --log-level $log_level `
-      --log-path "$base_dir/logs/convert-$($_.Name).log"
+      --log-path "$base_dir/logs/unhide-oar-$($_.Name).log"
     Write-Host ""
   }
 }
@@ -294,165 +310,227 @@ OPTIONS:
 
 ## What is the mapping file?
 
-DAR priority direcotry name -> A specific name
+This application handles the following.(But consider that the meaning is almost
+the same in both cases.)
 
-Sample is [here](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/test/mapping_tables)
+- `Mapping File`: A file describing the mapping table.
 
-### 1 It is interpreted as follows
+- `Mapping Table`: The contents of the table itself, mapping DAR preferred
+  directory names to arbitrary names.
 
-Sample
+The "mapping table" is just to change the name of the directory from a number to
+an arbitrary name to make it easier to maintain. It does not affect the game in
+any particular way.
 
-- mapping_table.txt
+DAR priority directory name -> A specific name
+
+Samples is here.
+
+- [dar2oar Mapping tables](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/test/mapping_tables)
+
+## The mapping table journey
+
+### 1/3 As a sample, try converting the following mod (1st person only)
+
+[Animated Armoury DAR Modified Conditions v2.3.2d](https://www.nexusmods.com/skyrimspecialedition/mods/74320)
+
+### 2/3: Write the mapping table
+
+- Animated Armoury DAR Modified Conditions_v2.3.2.d_mapping_table_1stperson.txt
 
 ```c
-﻿8000000  Combat
+// This is a line comment. It is ignored until a line break comes, so you can freely write notes.
+10 Rapier
+11 Pikes
+12 Halberds
+13 QuarterStaffs
+14 Claw
+15 Cestus
+18 Whips
+19 Katanas
+29 Claw in Left hand
+30 Claws-in-both-hands
+31 Whip-in-Left-hand
+```
+
+- dar2oar mapping table format
+
+```txt
+<key><space><value>
+//<line comment>
+```
+
+- Special behavior of the mapping table parser
+
+We can leave `<value>` blank. If left blank, a sequential number will be
+appended to the end.
+
+Example:
+
+```c
+8000000 Combat
 8000001
 8000002
-// This is a line comment. It is ignored until a line break comes, so you can freely write notes.
-8000005  Female
-8001000  Unarmed
-8001010  Sword
-// To be continued below...
 ```
 
-### 2 Parse to...
-
-(As you can see, if there is no corresponding priority folder name, a sequential number will be added at the end.)
+Parse to
 
 ```c
-﻿8000000  Combat
-8000001  Combat_1
-8000002  Combat_2
-8000005  Female
-8001000  Unarmed
-8001010  Sword
-// To be continued below...
+8000000 Combat
+8000001 Combat_1
+8000002 Combat_2
 ```
 
-### 3.1. Convert Result(Mapping table specified)
+### 3/3: Convert & Result(the mapping file specified)
 
 ```txt
-Smooth Moveset
-    ├─1hm
-    ├─2hm
-    ├─Axe
-    │  └─XPMSE
-    ├─Axe+Shield
-    │  └─XPMSE
-    ├─Axe,
-    ├─Base
-    ├─Claw
-    │  └─XPMSE
-    ├─Claw+shield
-    │  └─XPMSE
-    ├─Dagger
-    │  └─XPMSE
-    ├─Dagger+Shield
-    │  └─XPMSE
-    ├─Dual
-    │  └─XPMSE
-    ├─Dual_1
-    │  └─XPMSE
-    ├─Dual_2
-    ├─Female
-    ├─Giant
-    ├─Giant_1
-    ├─Halberd
-    ├─Hammer,
-    ├─Javelin
-    ├─Javelin+Shield
-    ├─Katana
-    │  └─XPMSE
-    ├─LargeShield
-    ├─Mace
-    │  └─XPMSE
-    ├─Mace+Shield
-    │  └─XPMSE
-    ├─Non_1
-    ├─Non_2
-    ├─Pike
-    ├─Pike,
-    ├─Pike,_1
-    ├─Pike_1
-    ├─QuarterStaff
-    ├─QuarterStaff_1
-    ├─Rapier
-    │  └─XPMSE
-    ├─Rapier+shield
-    │  └─XPMSE
-    ├─Scythe
-    ├─Spear
-    ├─Spear+Shield
-    │  └─XPMSE
-    ├─Spear+Shield_1
-    ├─Sword
-    │  └─XPMSE
-    ├─Sword+Shield
-    │  └─XPMSE
-    ├─Sword+Shield_1
-    │  └─XPMSE
-    ├─Sword+Shield_2
-    ├─Sword_1
-    │  └─XPMSE
-    ├─Sword_2
-    ├─Unarmed
-    ├─Unarmed_1
-    │  └─XPMSE
-    └─Unarmed_2
+Animated Armoury DAR Modified Conditions
+└─Meshes
+    └─actors
+        └─character
+            └─_1stperson
+                └─animations
+                    └─OpenAnimationReplacer
+                        └─Animated Armoury DAR Modified Conditions_1st_person
+                            ├─Claw
+                            ├─Claw-in-Left-hand
+                            ├─Claws-in-both-hands
+                            ├─Halberds
+                            ├─Katanas
+                            ├─Pikes
+                            ├─QuarterStaffs
+                            ├─Rapier
+                            ├─Whip-in-Left-hand
+                            └─Whips
 ```
 
-### 3.2 Convert Result(Mapping table isn't specified) => The name of the priority folder is used.
+The name in config.json will also be the same as each directory name.
+
+### 3/3: Convert & Result(the Mapping file isn't specified)
+
+The name of the priority directly is used.
 
 ```txt
-└─Smooth Moveset
-    ├─8000001
-    ├─8000005
-    ├─8001000
-    ├─8001010
-    │  └─XPMSE
-    ├─8001020
-    │  └─XPMSE
-    ├─8001040
-    │  └─XPMSE
-    ├─8001041
-    ├─8001050
-    │  └─XPMSE
-    ├─8001055
-    │  └─XPMSE
-    ├─8001060
-    ..........
-    ├─8003010
-    │  └─XPMSE
-    └─8213000
+Animated Armoury DAR Modified Conditions
+└─Meshes
+    └─actors
+        └─character
+            └─_1stperson
+                └─animations
+                    └─OpenAnimationReplacer
+                        └─Animated Armoury DAR Modified Conditions_1st_person
+                            ├─10
+                            ├─11
+                            ├─12
+                            ├─13
+                            ├─14
+                            ├─18
+                            ├─19
+                            ├─29
+                            ├─30
+                            └─31
 ```
+
+The name in config.json will also be the same as each directory name.
+
+## The mapping table (another journey)
+
+### 1/5 Let's look together at the need for a mapping table through an example of a DAR path
+
+We are trying to convert _condition.txt in the following DAR path.
+
+`C:\UNDERDOG Animations\meshes\actors\character\animations\DynamicAnimationReplacer_CustomConditions\2000000000_conditions.txt`
+
+### 2/5 If we try the conversion by entering only the DAR path without specifying a mapping table
+
+The OAR path will be as follows.
+
+`C:\UNDERDOG Animations\meshes\actors\character\animations\OpenAnimationReplacer\UNDERDOG Animations\2000000000\config.json`
+
+### 3/5 We can see the number "2000000000" in the GUI menu of OAR in the game
+
+But We don't know which motion file it is.
+
+Therefore, it was necessary to establish a way to map the number to the
+converted name.
+
+### 4/5: We wrote the following in mapping_table.txt and tried the conversion again
+
+- mapping_table.txt(The name of mapping_table.txt can be any UTF-8 string.)
+
+```c
+// This is comment lines.
+// Mapping table format: <number><space><Any string>
+// Any string: A string of something up to a newline (May contain spaces, but must be a string that OAR can display).
+2000000000 sneak right att intro
+```
+
+Technical talk: The path is passed from
+[the front-end JavaScript's string type(internally UTF-16)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/frontend/src/tauri_cmd/converter.ts#L33)
+to
+[the back-end Rust's String type (string guaranteed to be UTF-8)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/src-tauri/src/convert_option.rs#L8)
+via inter-process communication(IPC), and then converted on the Rust back-end
+using that information.
+
+### 5/5: After converting to OAR
+
+We expect the following path.
+
+`C:\UNDERDOG Animations\meshes\actors\character\animations\OpenAnimationReplacer\UNDERDOG Animations\sneak right att intro`
+
+and config.json
+
+```json
+{
+  "name": "sneak right att intro",
+  "description": "",
+  "priority": 2000000000,
+  "conditions": [
+    {
+      "condition": "IsActorBase",
+      "requiredVersion": "1.0.0.0",
+      "Actor base": {
+        "pluginName": "Skyrim.esm",
+        "formID": "7"
+      }
+    }
+  ]
+}
+```
+
+With the name filled in in the config.json name we can finally see the name in
+the OAR GUI in the game in a way that is easy to understand.
 
 ## For Developer
 
 ### If you fork and use GitHub CI
 
 1. Only a GitHub account is required.
-2. Manually running a workflow. See [this](https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow)
+2. Manually running a workflow. See the following link.
+   - [Manually running a workflow](https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow)
 
 ### Build on your own PC
 
-1. Requirements
+1.Requirements
 
 - [Rust](https://www.rust-lang.org/tools/install): ^1.60
-- [Tauri Prerequisites(GUI only)](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
+- [Tauri Prerequisites(GUI only)](https://tauri.app/v1/guides/getting-started/prerequisites)
 - [Node.js(GUI only)](https://nodejs.org/en/download): ^18
 
-Development: Binary generation is fast, but not very optimized
+|    Mode     | Description                                                                |
+| :---------: | -------------------------------------------------------------------------- |
+| Development | Binary generation is fast, but not very optimized.                         |
+|   Release   | Binary generation is slow, but execution is fast and binary size is small. |
 
-Release: Binary generation is slow, but execution is fast and binary size is small.
-
-2. Execute build commands
+2.Execute build commands
 
 GUI
 
 - Development mode
 
-SSR rendered and can be built by reloading with reloading.  
-Note that this is not a single application, as it depends on an external directory called out directory in this state.
+SSR rendered and can be built by reloading with reloading. Note that this is not
+a single application, as it depends on an external directory called out
+directory in this state.
 
 ```bash
 ﻿npm run dev
@@ -468,7 +546,8 @@ CLI
 
 - Development mode and show help
 
-  The first `--` is a statement that it is an option for dar2.oar.exe, not for cargo run. 
+  The first `--` is a statement that it is an option for dar2.oar.exe, not for
+  cargo run.
 
 ```bash
 cargo run -- --help
@@ -482,21 +561,28 @@ cargo build --release
 
 ### Used as a static link library
 
-If you can use Rust, you can easily incorporate my code into your software as a library.
-More information can be found in the following documents.
+If you can use Rust, you can easily incorporate my code into your software as a
+library. More information can be found in the following documents.
 
 - [dar2oar_core Readme](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/dar2oar_core)
 
-## ﻿Acknowledgements and Credits
+## Acknowledgements and Credits
 
-### Thanks to everyone for their help!
-Without the source code of the original application (DAR to OAR Converter) made in C# and the bug report submitted by Nexus, this Rust converter could not have been created.
+Without the source code of the original application (DAR to OAR Converter) made
+in C# and the bug report submitted by Nexus, this Rust converter could not have
+been created.
 
-### Licenses
+Thanks to everyone for their help.
 
-DAR to OAR(This application): MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX
-- [MIT License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
-- [Apache-2.0 License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-APACHE)
+## Licenses
 
-DAR to OAR Converter v1.0.8(C# Original Application): MIT License Copyright (c) 2023 Allison Payne
-- [MIT License](https://github.com/allison-payne/dar-to-oar/blob/1.0.8/LICENSE)
+- DAR to OAR(This application): MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX
+
+  - [MIT License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)
+
+  - [Apache-2.0 License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-APACHE)
+
+- DAR to OAR Converter v1.0.8(C# Original Application): MIT License Copyright
+  (c) 2023 Allison Payne
+
+  - [MIT License](https://github.com/allison-payne/dar-to-oar/blob/1.0.8/LICENSE)
