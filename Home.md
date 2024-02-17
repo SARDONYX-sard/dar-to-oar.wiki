@@ -12,39 +12,46 @@
 
 ### Hints
 
-- For Windows, select `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64-setup.exe`
+- Windows: `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64-setup.exe`
+- IntelMacOS: `g_dar2oar_{VERSION}_x64.dmg` (No distribution for Arm architecture is available at this time. It is possible to build it manually.)
+- LInux: `g-dar2oar_0.6.0_amd64.AppImage` or `g-dar2oar_0.6.0_amd64.deb`
 
-- What is the one marked `DAR_to_OAR_Converter-Windows-Portable.zip`?
-It is a compressed file that contains the GUI and CLI, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
+- What is the one marked `DAR_to_OAR_Converter-{OS_NAME}-Portable.zip`?
+It is a compressed file that **contains the GUI and CLI**, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
 
 ### GUI
 
+#### Getting started
 1. Download the latest binary from [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/101822?tab=files)﻿  or  [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)﻿﻿
 
 2. Click g_dar2oar.exe
 
-![convert-page](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/b0074c27-d26b-4ce9-b093-3e8ed20205e4)
+![convert-page-with-javascript](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/7c793b67-b59e-4083-8e62-db029bdbc266)
 
-#### How do I customize my translation? -> You can customize it by writing JavaScript as follows.
+#### How to customize our translations
 
-See [custom_translation sample](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/test/sample_scripts/custom_translation.js)
+There are 2 methods.
 
-Set a key named 'custom-translation-dict' in the localStorage, and enter [en-US.json](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/locales/en-US.json) format Json is embedded in it.
+1. Write and import Json(See the following sample.)
+- [en-US.json](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/locales/en-US.json)
 
-### CLI (For example, if you want to list multiple mods using PowerShell commands and convert them automatically in the CLI)
+2. Write and execute JavaScript within the editor.(See the following sample.)
+- [custom_translation.js](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/test/sample_scripts/custom_translation.js)
+
+### CLI
+
+It is suitable for those who automate by executing commands without using the mouse and do not want to create extra configuration files.
 
 1. Download the latest binary from [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)
 2. Use Command
 
-#### Examples
-
-- Simple
+#### Conversion sample of one mod
 
 ```shell
 ./dar2oar convert "./test/data/UNDERDOG Animations" --mapping-file "./test/mapping_tables/UnderDog Animations_v1.9.6_mapping_table.txt" --run-parallel --stdout
 ```
 
-- Multi mods conversion
+#### Conversion sample of multiple mods
 
 ```powershell
 <# Example dir status
@@ -61,18 +68,20 @@ D:/Programming/rust/dar-to-oar/target/release
 
 $base_dir = "D:/Programming/rust/dar-to-oar" # Convert target base directory
 $bin_dir = "D:/Programming/rust/dar-to-oar/target/release" # Directory with dar2oar.exe
+$mod_directory = "base_dir/test/data/" # Root mod directory. 
 
 if (!$(Get-Command dar2oar -ErrorAction SilentlyContinue)) {
   # Temporarily pass through to access without specifying an absolute path.
   $env:Path += ";$bin_dir"
 }
 
-function Convert-Mods($base, $mods_dir, $log_level) {
-  # Create log dir if it doesn't exist.
-  if (!$(Test-Path "$base_dir/logs")) {
-    New-Item -ItemType Directory "$base_dir/logs"
-  }
+# Create log dir if it doesn't exist.
+if (!$(Test-Path "$base_dir/logs")) {
+  New-Item -ItemType Directory "$base_dir/logs"
+}
 
+
+function Convert-Mods($base, $mods_dir, $log_level) {
   Get-ChildItem $mods_dir -Directory |
   ForEach-Object {
     # The following values are expected for `$_.FullName`.
@@ -92,10 +101,6 @@ function Convert-Mods($base, $mods_dir, $log_level) {
 }
 
 function Show-Dar($base, $mods_dir, $log_level) {
-  if (!$(Test-Path "$base_dir/logs")) {
-    New-Item -ItemType Directory "$base_dir/logs"
-  }
-
   Get-ChildItem $mods_dir -Directory |
   ForEach-Object {
     dar2oar unhide-dar $_.FullName `
@@ -107,10 +112,6 @@ function Show-Dar($base, $mods_dir, $log_level) {
 }
 
 function Remove-Oar($base, $mods_dir, $log_level) {
-  if (!$(Test-Path "$base_dir/logs")) {
-    New-Item -ItemType Directory "$base_dir/logs"
-  }
-
   Get-ChildItem $mods_dir -Directory |
   ForEach-Object {
     dar2oar remove-oar $_.FullName `
@@ -129,16 +130,18 @@ function Get-Help() {
   dar2oar unhide-dar --help
 }
 
-# Convert-Mods $base_dir "$base_dir/test/data" "debug"
-# Remove-Oar  $base_dir "$base_dir/test/data" "debug"
-# Show-Dar $base_dir "$base_dir/test/data" "debug"
+# Convert-Mods $base_dir $mod_directory "debug"
+# Remove-Oar  $base_dir $mod_directory "debug"
+# Show-Dar $base_dir $mod_directory "debug"
 Get-Help
 ```
 
 #### CLI Help
 
+- All
+
 ```shell
-dar2oar 0.5.0
+dar2oar 0.6.0
 DAR to OAR Converter CLI
 
 USAGE:
@@ -155,6 +158,8 @@ SUBCOMMANDS:
     unhide-dar    Unhide all files in the `DynamicAnimationReplacer` directory by removing the
                       `mohidden` extension
 ```
+
+- Convert
 
 ```shell
 dar2oar.exe-convert
@@ -215,6 +220,8 @@ OPTIONS:
             Log output to standard output as well
 ```
 
+- Remove OAR
+
 ```shell
 dar2oar.exe-remove-oar
 Find and delete `OpenAnimationReplacer` directory
@@ -245,6 +252,8 @@ OPTIONS:
         --stdout
             Log output to stdout as well
 ```
+
+- Unhide DAR
 
 ```shell
 dar2oar.exe-unhide-dar
@@ -279,7 +288,7 @@ OPTIONS:
 
 ## What is the mapping file?
 
-DAR priority folder name -> A specific name
+DAR priority direcotry name -> A specific name
 
 Sample is [here](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/test/mapping_tables)
 
@@ -297,7 +306,7 @@ Sample
 8000005  Female
 8001000  Unarmed
 8001010  Sword
-// More to follow below...
+// To be continued below...
 ```
 
 ### 2 Parse to...
@@ -311,7 +320,7 @@ Sample
 8000005  Female
 8001000  Unarmed
 8001010  Sword
-// More to follow below...
+// To be continued below...
 ```
 
 ### 3.1. Convert Result(Mapping table specified)
@@ -413,40 +422,62 @@ Smooth Moveset
 
 ## For Developer
 
-If it is too much trouble to set up an environment, you can also fork the system and build it with github CI by typing `git tag -s "100.0.0"`.
+- If you fork and use GitHub CI
+  - Only a GitHub account is required.
 
-Requirements
-- Rust: ^1.60
-- [tauri prerequisites](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
-- Node.js: ^18
+- Build on your own PC
 
-### Build commands
 
-- GUI
+### Build on your own PC
+
+- Requirements
+  - Rust: ^1.60
+  - [Prerequisites(Tauri v1)](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
+  - Node.js: ^18
+
+Development: Binary generation is fast, but not very optimized
+Release: Binary generation is slow, but execution is fast and binary size is small.
+
+#### GUI: build commands
+
+- Development mode
+  SSR rendered and can be built by reloading with reloading. Note that this is not a single application, as it depends on an external directory called out directory in this state.
 
 ```bash
-﻿npm run dev              # Development mode
-npm run build            # Release (See target directory)
+﻿npm run dev
 ```
 
-- CLI
+- Release mode
 
 ```bash
-cargo run                   # Development mode
-cargo build --release # Release (See target directory)
+npm run build
 ```
 
-### Static link as library
+#### CLI: build commands
+
+- Development mode and show help
+  The first `--` is a statement that it is an option for dar2.oar.exe, not for cargo run. 
+
+```bash
+cargo run -- --help
+```
+
+- Release mode
+
+```bash
+cargo build --release
+```
+
+### Used as a static link library
 
 If you can use Rust, you can easily incorporate my code into your software as a library.
+More information can be found in the following documents.
 
-See [dar2oar_core readme](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/dar2oar_core)
+- [dar2oar_core Readme](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/dar2oar_core)
 
 ## ﻿Acknowledgements & Credits
 
-I could not have made this Rust converter without the source of the C# application and the bug report from POST.
+Without the source code of the original application (DAR to OAR Converter) made in C# and the bug report submitted by Nexus, this Rust converter could not have been created. Thanks to everyone for their help.
 
-Thank you.
-
-- MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX [License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
+- MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX [MIT License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
 - Original Application: MIT License Copyright (c) 2023 Allison Payne [MIT License](https://github.com/allison-payne/dar-to-oar/blob/master/LICENSE)
