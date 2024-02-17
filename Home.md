@@ -482,13 +482,14 @@ More information can be found in the following documents.
 
 ## ﻿Acknowledgements and Credits
 
+### Thanks to everyone for their help!
 Without the source code of the original application (DAR to OAR Converter) made in C# and the bug report submitted by Nexus, this Rust converter could not have been created.
 
-Thanks to everyone for their help.
+### Licenses
 
 MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX
 - [MIT License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
 - [Apache-2.0 License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-APACHE)
 
-Original Application: MIT License Copyright (c) 2023 Allison Payne
+DAR to OAR Converter(C# Original Application): MIT License Copyright (c) 2023 Allison Payne
 - [MIT License](https://github.com/allison-payne/dar-to-oar/blob/master/LICENSE)
