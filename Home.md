@@ -1,5 +1,9 @@
 # DAR to OAR Converter(GUI & CLI) v0.6.0
 
+- What is DAR?: [Dynamic Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/33746)
+
+- What is OAR?: [Open Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/92109)
+
 ## Features
 
 - [x] DAR to OAR conversion(CLI & GUI applications)
@@ -23,6 +27,7 @@
 ### GUI
 
 #### Getting started
+
 1. Download the latest binary from [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/101822?tab=files)﻿  or  [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)﻿﻿
 
 2. Click g_dar2oar.exe(on Windows)
