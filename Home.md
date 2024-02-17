@@ -1,4 +1,4 @@
-# DAR to OAR Converter(GUI & CLI)
+# DAR to OAR Converter(GUI & CLI) v0.6.0
 
 ## Features
 
@@ -10,11 +10,11 @@
 
 ## Getting Started for User
 
-### Hints
+### Explanation of the type of distribution
 
 - Windows: `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64-setup.exe`
 - IntelMacOS: `g_dar2oar_{VERSION}_x64.dmg` (No distribution for Arm architecture is available at this time. It is possible to build it manually.)
-- LInux: `g-dar2oar_0.6.0_amd64.AppImage` or `g-dar2oar_0.6.0_amd64.deb`
+- LInux: `g-dar2oar_{VERSION}_amd64.AppImage` or `g-dar2oar_{VERSION}_amd64.deb`
 
 - What is the one marked `DAR_to_OAR_Converter-{OS_NAME}-Portable.zip`?
 It is a compressed file that **contains the GUI and CLI**, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
@@ -24,7 +24,7 @@ It is a compressed file that **contains the GUI and CLI**, it is not an installe
 #### Getting started
 1. Download the latest binary from [Nexus](https://www.nexusmods.com/skyrimspecialedition/mods/101822?tab=files)﻿  or  [GitHub](https://github.com/SARDONYX-sard/dar-to-oar/releases)﻿﻿
 
-2. Click g_dar2oar.exe
+2. Click g_dar2oar.exe(on Windows)
 
 ![convert-page-with-javascript](https://github.com/SARDONYX-sard/dar-to-oar/assets/68905624/7c793b67-b59e-4083-8e62-db029bdbc266)
 
