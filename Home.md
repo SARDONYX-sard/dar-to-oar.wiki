@@ -13,11 +13,12 @@
 ### Explanation of the type of distribution
 
 - Windows: `g_dar2oar_{VERSON}_x64_en-US.msi` or `g_dar2oar_{VERSON}_x64-setup.exe`
-- IntelMacOS: `g_dar2oar_{VERSION}_x64.dmg` (No distribution for Arm architecture is available at this time. It is possible to build it manually.)
+- IntelMacOS: `g_dar2oar_{VERSION}_x64.dmg` (Arm version requires manual build)
 - LInux: `g-dar2oar_{VERSION}_amd64.AppImage` or `g-dar2oar_{VERSION}_amd64.deb`
 
 - What is the one marked `DAR_to_OAR_Converter-{OS_NAME}-Portable.zip`?
-It is a compressed file that **contains the GUI and CLI**, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
+
+  It is a compressed file that **contains the GUI and CLI**, it is not an installer, so it does not automatically install the dependent libraries needed to start the GUI.
 
 ### GUI
 
@@ -422,26 +423,29 @@ Smooth Moveset
 
 ## For Developer
 
-- If you fork and use GitHub CI
-  - Only a GitHub account is required.
+### If you fork and use GitHub CI
 
-- Build on your own PC
-
+1. Only a GitHub account is required.
+2. Manually running a workflow. See [this](https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow)
 
 ### Build on your own PC
 
-- Requirements
-  - Rust: ^1.60
-  - [Prerequisites(Tauri v1)](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
-  - Node.js: ^18
+1. Requirements
+
+- Rust: ^1.60
+- [Prerequisites(Tauri v1)](https://tauri.app/v1/guides/getting-started/prerequisites)﻿
+- Node.js: ^18
 
 Development: Binary generation is fast, but not very optimized
+
 Release: Binary generation is slow, but execution is fast and binary size is small.
 
 #### GUI: build commands
 
 - Development mode
-  SSR rendered and can be built by reloading with reloading. Note that this is not a single application, as it depends on an external directory called out directory in this state.
+
+  SSR rendered and can be built by reloading with reloading.  
+  Note that this is not a single application, as it depends on an external directory called out directory in this state.
 
 ```bash
 ﻿npm run dev
@@ -456,6 +460,7 @@ npm run build
 #### CLI: build commands
 
 - Development mode and show help
+
   The first `--` is a statement that it is an option for dar2.oar.exe, not for cargo run. 
 
 ```bash
@@ -475,9 +480,15 @@ More information can be found in the following documents.
 
 - [dar2oar_core Readme](https://github.com/SARDONYX-sard/dar-to-oar/tree/main/dar2oar_core)
 
-## ﻿Acknowledgements & Credits
+## ﻿Acknowledgements and Credits
 
-Without the source code of the original application (DAR to OAR Converter) made in C# and the bug report submitted by Nexus, this Rust converter could not have been created. Thanks to everyone for their help.
+Without the source code of the original application (DAR to OAR Converter) made in C# and the bug report submitted by Nexus, this Rust converter could not have been created.
 
-- MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX [MIT License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
-- Original Application: MIT License Copyright (c) 2023 Allison Payne [MIT License](https://github.com/allison-payne/dar-to-oar/blob/master/LICENSE)
+Thanks to everyone for their help.
+
+MIT OR Apache-2.0 Copyright (c) 2023 SARDONYX
+- [MIT License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-MIT)﻿
+- [Apache-2.0 License](https://github.com/SARDONYX-sard/dar-to-oar/blob/main/LICENSE-APACHE)
+
+Original Application: MIT License Copyright (c) 2023 Allison Payne
+- [MIT License](https://github.com/allison-payne/dar-to-oar/blob/master/LICENSE)
