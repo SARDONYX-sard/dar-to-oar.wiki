@@ -439,13 +439,17 @@ The name in config.json will also be the same as each directory name.
 
 We are trying to convert _condition.txt in the following DAR path.
 
-`C:\UNDERDOG Animations\meshes\actors\character\animations\DynamicAnimationReplacer_CustomConditions\2000000000_conditions.txt`
+```txt
+C:\UNDERDOG Animations\meshes\actors\character\animations\DynamicAnimationReplacer_CustomConditions\2000000000\_conditions.txt
+```
 
 ### 2/5 If we try the conversion by entering only the DAR path without specifying a mapping table
 
 The OAR path will be as follows.
 
-`C:\UNDERDOG Animations\meshes\actors\character\animations\OpenAnimationReplacer\UNDERDOG Animations\2000000000\config.json`
+```txt
+C:\UNDERDOG Animations\meshes\actors\character\animations\OpenAnimationReplacer\UNDERDOG Animations\2000000000\config.json
+```
 
 ### 3/5 We can see the number "2000000000" in the GUI menu of OAR in the game
 
@@ -476,7 +480,9 @@ using that information.
 
 We expect the following path.
 
-`C:\UNDERDOG Animations\meshes\actors\character\animations\OpenAnimationReplacer\UNDERDOG Animations\sneak right att intro`
+```txt
+C:\UNDERDOG Animations\meshes\actors\character\animations\OpenAnimationReplacer\UNDERDOG Animations\sneak right att intro
+```
 
 and config.json
 
