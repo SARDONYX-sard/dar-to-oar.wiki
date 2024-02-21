@@ -381,7 +381,7 @@ Parse to
 8000002 Combat_2
 ```
 
-### 3/3: Convert & Result(the mapping file specified)
+### 3/3: Convert & Result(The mapping file specified)
 
 ```txt
 Animated Armoury DAR Modified Conditions
@@ -406,7 +406,7 @@ Animated Armoury DAR Modified Conditions
 
 The name in config.json will also be the same as each directory name.
 
-### 3/3: Convert & Result(the Mapping file isn't specified)
+### 3/3: Convert & Result(The mapping file isn't specified)
 
 The name of the priority directly is used.
 
@@ -504,7 +504,7 @@ the OAR GUI in the game in a way that is easy to understand.
 ## Source code for the mapping table parser
 
 At the end of the journey, I'll put a link to the actual Rust code at the end.
-If I am wrong, the machine is not wrong. As long as this code passes the test, its behavior is true. It is most effective to check the facts.
+If I am wrong, the machine is not wrong. As long as this code passes [the test](https://github.com/SARDONYX-sard/dar-to-oar/actions/runs/7941237059), its behavior is true. It is most effective to check the facts.
 
 [mapping_table.rs](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/dar2oar_core/src/fs/mapping_table.rs)
 
