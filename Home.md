@@ -468,7 +468,7 @@ converted name.
 Technical talk: The path is passed from
 [the front-end JavaScript's string type(internally UTF-16)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/frontend/src/tauri_cmd/converter.ts#L33)
 to
-[the back-end Rust's String type (string guaranteed to be UTF-8)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/src-tauri/src/convert_option.rs#L8)
+[the back-end Rust's String type (Vec\<u8\> guaranteed to be UTF-8)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/src-tauri/src/convert_option.rs#L8)
 via inter-process communication(IPC), and then converted on the Rust back-end
 using that information.
 
