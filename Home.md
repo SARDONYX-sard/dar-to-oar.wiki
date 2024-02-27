@@ -355,14 +355,14 @@ Samples is here.
 
 - dar2oar mapping table format
 
-```txt
+```c
 <key><space><value>
 //<line comment>
 ```
 
 - Special behavior of the mapping table parser
 
-We can leave `<value>` blank. If left blank, a sequential number will be
+  We can leave `<value>` blank. If left blank, a sequential number will be
 appended to the end.
 
 Example:
