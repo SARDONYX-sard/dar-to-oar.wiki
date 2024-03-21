@@ -383,7 +383,7 @@ Parse to
 
 ### 3/3: Convert & Result(The mapping file specified)
 
-```txt
+```haskell <!-- Use haskell syntax colors to display trees in color. -->
 Animated Armoury DAR Modified Conditions
 └─Meshes
     └─actors
@@ -410,7 +410,7 @@ The name in config.json will also be the same as each directory name.
 
 The name of the priority directly is used.
 
-```txt
+```haskell <!-- Use haskell syntax colors to display trees in color. -->
 Animated Armoury DAR Modified Conditions
 └─Meshes
     └─actors
