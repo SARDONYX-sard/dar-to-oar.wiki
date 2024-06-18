@@ -1,4 +1,4 @@
-# DAR to OAR Converter(GUI & CLI) v0.6.0
+# DAR to OAR Converter(GUI & CLI) v0.8.0
 
 - What is DAR?:
   [Dynamic Animation Replacer](https://www.nexusmods.com/skyrimspecialedition/mods/33746)
@@ -9,6 +9,7 @@
 ## Features
 
 - [x] DAR to OAR conversion(CLI & GUI applications)
+- [x] DAR Syntax error reporting
 - [x] Implemented sub commands (Remove OAR dir, Unhide DAR files)
 - [x] Mapping table complements OAR's readability on GUI
 - [x] Localization system(Could be customized)
@@ -163,7 +164,7 @@ Get-Help
 - All
 
 ```shell
-dar2oar 0.6.0
+dar2oar 0.8.0
 DAR to OAR Converter CLI
 
 USAGE:
@@ -432,6 +433,20 @@ Animated Armoury DAR Modified Conditions
 ```
 
 The name in config.json will also be the same as each directory name.
+
+## The mapping table for ActorBase path(since verion 0.7.0)
+
+DAR: `meshes\actors\character\animations\DynamicAnimationReplacer\Skyrim.esm\0001A692`
+OAR: `meshes\actors\character\animations\OpenAnimationReplacer\0001A692`
+
+In ActorBase, priority is always 0. Therefore, separate conditional expressions can be correctly applied by using the plugin ID as the name.
+
+The mapping table for ActorBase is shown below.
+
+```c
+// <ActorID> <Rename to>
+0001A692 Male2hm
+```
 
 ## The mapping table (another journey)
 
