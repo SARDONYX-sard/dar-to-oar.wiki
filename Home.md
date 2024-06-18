@@ -49,11 +49,11 @@ There are 2 methods.
 
 1.Write and import Json(See the following sample.)
 
-- [en-US.json](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/locales/en-US.json)
+- [en-US.json](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.8.0/locales/en-US.json)
 
 2.Write and execute JavaScript within the editor.(See the following sample.)
 
-- [custom_translation.js](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/test/sample_scripts/custom_translation.js)
+- [custom_translation.js](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.8.0/test/sample_scripts/custom_translation.js)
 
 ### CLI
 
@@ -481,9 +481,9 @@ converted name.
 ```
 
 Technical talk: The path is passed from
-[the front-end JavaScript's string type(internally UTF-16)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/frontend/src/tauri_cmd/converter.ts#L33)
+[the front-end JavaScript's string type(internally UTF-16)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.8.0/frontend/src/tauri_cmd/converter.ts#L33)
 to
-[the back-end Rust's String type (Vec\<u8\> guaranteed to be UTF-8)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/src-tauri/src/convert_option.rs#L8)
+[the back-end Rust's String type (Vec\<u8\> guaranteed to be UTF-8)](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.8.0/src-tauri/src/convert_option.rs#L8)
 via inter-process communication(IPC), and then converted on the Rust back-end
 using that information.
 
@@ -521,7 +521,7 @@ the OAR GUI in the game in a way that is easy to understand.
 At the end of the journey, I'll put a link to the actual Rust code at the end.
 If I am wrong, the machine is not wrong. As long as this code passes [the test](https://github.com/SARDONYX-sard/dar-to-oar/actions/runs/7941237059), its behavior is true. It is most effective to check the facts.
 
-[mapping_table.rs](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.6.0/dar2oar_core/src/fs/mapping_table.rs)
+[mapping_table.rs](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.8.0/dar2oar_core/src/fs/mapping_table.rs)
 
 ## For Developer
 
