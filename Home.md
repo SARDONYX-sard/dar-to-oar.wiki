@@ -436,8 +436,8 @@ The name in config.json will also be the same as each directory name.
 
 ## The mapping table for ActorBase path(since verion 0.7.0)
 
-DAR: `meshes\actors\character\animations\DynamicAnimationReplacer\Skyrim.esm\0001A692`
-OAR: `meshes\actors\character\animations\OpenAnimationReplacer\0001A692`
+- DAR: `meshes\actors\character\animations\DynamicAnimationReplacer\Skyrim.esm\0001A692`
+- OAR: `meshes\actors\character\animations\OpenAnimationReplacer\0001A692`
 
 In ActorBase, priority is always 0. Therefore, separate conditional expressions can be correctly applied by using the plugin ID as the name.
 
