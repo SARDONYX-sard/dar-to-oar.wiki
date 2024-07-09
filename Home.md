@@ -555,13 +555,13 @@ a single application, as it depends on an external directory called out
 directory in this state.
 
 ```bash
-﻿npm run dev
+﻿npm i;npm run dev
 ```
 
 - Release mode
 
 ```bash
-npm run build
+﻿npm i;npm run build
 ```
 
 CLI
