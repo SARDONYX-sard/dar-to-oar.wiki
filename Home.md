@@ -548,6 +548,8 @@ If I am wrong, the machine is not wrong. As long as this code passes [the test](
 
 GUI
 
+First of all, execute `npm install` to install dependencies.
+
 - Development mode
 
 SSR rendered and can be built by reloading with reloading. Note that this is not
@@ -555,13 +557,13 @@ a single application, as it depends on an external directory called out
 directory in this state.
 
 ```bash
-﻿npm i;npm run dev
+﻿npm run dev
 ```
 
 - Release mode
 
 ```bash
-﻿npm i;npm run build
+﻿npm run build
 ```
 
 CLI
