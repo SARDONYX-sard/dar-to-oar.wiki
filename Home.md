@@ -91,7 +91,7 @@ D:/Programming/rust/dar-to-oar/target/release
 
 $base_dir = "D:/Programming/rust/dar-to-oar" # Convert target base directory
 $bin_dir = "D:/Programming/rust/dar-to-oar/target/release" # Directory with dar2oar.exe
-$mod_directory = "base_dir/test/data/" # Root mod directory.
+$mod_directory = "$base_dir/test/data/" # Root mod directory.
 
 if (!$(Get-Command dar2oar -ErrorAction SilentlyContinue)) {
   # Temporarily pass through to access without specifying an absolute path.
