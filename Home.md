@@ -55,6 +55,9 @@ There are 2 methods.
 
 - [custom_translation.js](https://github.com/SARDONYX-sard/dar-to-oar/blob/0.8.0/test/sample_scripts/custom_translation.js)
 
+Next,
+Go to the `Settings` page -> Scroll to the bottom -> Click `language` tab -> Click `Import language`
+
 ### CLI
 
 It is suitable for those who automate by executing commands without using the
