@@ -21,8 +21,9 @@
 
 - Windows: `g_dar2oar_{VERSON}_x64_en-US.msi` or
   `g_dar2oar_{VERSON}_x64-setup.exe`
-- Intel macOS: `g_dar2oar_{VERSION}_x64.dmg` (Arm version requires manual build)
-- LInux: `g-dar2oar_{VERSION}_amd64.AppImage` or `g-dar2oar_{VERSION}_amd64.deb`
+- Intel macOS: `g_dar2oar_{VERSION}_x64.dmg`
+- Apple macOS: `g_dar2oar_{VERSION}_aarch64.dmg`
+- Linux: `g-dar2oar_{VERSION}_amd64.AppImage` or `g-dar2oar_{VERSION}_amd64.deb`
 
 - What is the one marked `DAR_to_OAR_Converter-{OS_NAME}-Portable.zip`?
 
